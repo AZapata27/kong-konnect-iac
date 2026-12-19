@@ -1,6 +1,6 @@
 # konnect-iac-poc
 
-Infraestructura como código de la **plataforma Kong Konnect** (org *Assist Consultores*, región `us`) para las PoCs de Quind. Aquí viven los recursos de plataforma; la configuración de cada gateway vive en el repo de su PoC.
+Infraestructura como código de la **plataforma Kong Konnect** (org *Assist Consultores*, región `us`) para las PoCs de Kong. Aquí viven los recursos de plataforma; la configuración de cada gateway vive en el repo de su PoC.
 
 | Capa | Qué es | Dónde |
 |---|---|---|
@@ -30,7 +30,7 @@ PoCs gestionadas hoy:
 
 ## Configuración (una sola vez)
 
-1. **HCP Terraform** (https://app.terraform.io): crea una cuenta y una organización (por ejemplo `quind-poc`).
+1. **HCP Terraform** (https://app.terraform.io): crea una cuenta y una organización (por ejemplo `kong-poc`).
    - Organization settings > General > **Default execution mode: Local**. Así el plan/apply corre en GitHub Actions y HCP solo guarda y bloquea el state. El workspace `konnect-assist` se crea solo en el primer `terraform init`.
    - User settings > Tokens > **Create an API token**.
 2. **GitHub** (este repo) > Settings > Secrets and variables > Actions:
@@ -55,7 +55,7 @@ Añade una entrada a `control_planes` en `terraform/variables.tf` (por ejemplo `
 ```powershell
 $s = Read-Host "Token de Konnect" -AsSecureString
 $env:KONNECT_TOKEN = [Net.NetworkCredential]::new("", $s).Password
-$env:TF_CLOUD_ORGANIZATION = "quind-poc"
+$env:TF_CLOUD_ORGANIZATION = "kong-poc"
 terraform login        # una vez: guarda el token de HCP Terraform
 cd terraform; terraform init; terraform plan
 ```
