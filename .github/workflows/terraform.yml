@@ -78,6 +78,6 @@ jobs:
         run: |
           {
             echo "### Control planes"
-            echo "Copia estos valores al .env del repo de la PoC (no son secretos):"
+            echo "Copia estos valores al .env del repo de la demo (no son secretos):"
             terraform output -json control_planes | jq -r 'to_entries[] | "\n**\(.key)** (certificado pineado: \(.value.certificate_pinned))\n```\nKONNECT_CP_NAME=\(.key)\nKONNECT_CP_ENDPOINT=\(.value.control_plane_endpoint)\nKONNECT_TP_ENDPOINT=\(.value.telemetry_endpoint)\n```"'
           } >> "$GITHUB_STEP_SUMMARY"
