@@ -13,6 +13,7 @@ Demos gestionadas hoy:
 | Control plane | Repo de la demo |
 |---|---|
 | `canary-release-demo` | [kong-canary-release-demo](https://github.com/AZapata27/kong-canary-release-demo) |
+| `mcp-demo` | [kong-mcp-demo](https://github.com/AZapata27/kong-mcp-demo) |
 
 ## Conceptos
 

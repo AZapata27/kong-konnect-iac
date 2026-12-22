@@ -18,5 +18,9 @@ variable "control_planes" {
       description = "Demo canary release con decK (repo kong-canary-release-demo)"
       labels      = { demo = "canary" }
     }
+    "mcp-demo" = {
+      description = "Demo de APIs a MCP seguro con decK (repo kong-mcp-demo)"
+      labels      = { demo = "mcp" }
+    }
   }
 }
