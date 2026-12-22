@@ -20,6 +20,7 @@ PoCs gestionadas hoy:
 - **Data plane**: el Kong que procesa el tráfico, en la red que quieras (Docker local, K8s, OpenShift, nube del cliente). Solo la telemetría sale hacia Konnect.
 - **`pinned_client_certs`**: el control plane solo acepta data planes cuyo certificado esté registrado ("pineado"). Por eso aquí se versiona el **certificado público** de cada data plane; la **llave privada** se queda en la máquina del data plane y nunca entra a este repo ni al state.
 - **State**: la memoria de Terraform (qué recurso de Konnect corresponde a qué bloque de código). Vive en **HCP Terraform** (free tier) para que el pipeline pueda actualizar y destruir lo que creó.
+- **Lock file (`terraform/.terraform.lock.hcl`)**: fija la versión exacta del provider y sus hashes, para que tu equipo y el pipeline usen el mismo binario. Lo genera Terraform; no se edita a mano.
 
 ## Pipeline
 
@@ -61,6 +62,18 @@ cd terraform; terraform init; terraform plan
 ```
 
 Si un control plane ya existe en Konnect (creado a mano o con un script), impórtalo antes del apply: `terraform import 'konnect_gateway_control_plane.this["poc-canary"]' <id>`.
+
+## Cambiar la versión del provider
+
+Edita `version` en `terraform/versions.tf` y regenera el lock para Windows y para Linux (el pipeline):
+
+```powershell
+cd terraform
+terraform init -upgrade
+terraform providers lock -platform=windows_amd64 -platform=linux_amd64
+```
+
+Sube los dos archivos en el mismo PR.
 
 ## Limpieza
 

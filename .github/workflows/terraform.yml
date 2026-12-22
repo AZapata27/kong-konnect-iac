@@ -31,6 +31,7 @@ env:
 defaults:
   run:
     working-directory: terraform
+    shell: bash # activa pipefail: si `terraform plan | tee` falla, el check sale en rojo
 
 jobs:
   plan:
@@ -44,7 +45,7 @@ jobs:
       - name: Formato
         run: terraform fmt -check -recursive
       - name: Init (state en HCP Terraform)
-        run: terraform init
+        run: terraform init -lockfile=readonly # usa el provider exacto de .terraform.lock.hcl
       - name: Validate
         run: terraform validate
       - name: Plan
@@ -70,7 +71,7 @@ jobs:
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
-      - run: terraform init
+      - run: terraform init -lockfile=readonly
       - name: Apply
         run: terraform apply -auto-approve
       - name: Datos para el .env del data plane
