@@ -6,17 +6,17 @@ variable "konnect_region" {
 
 variable "control_planes" {
   description = <<-EOT
-    Control planes híbridos de las PoCs. La clave es el nombre en Konnect.
-    Para agregar una PoC nueva basta con añadir una entrada (y su certificado en terraform/certs/<nombre>.crt).
+    Control planes híbridos de las demos. La clave es el nombre en Konnect.
+    Para agregar una demo nueva basta con añadir una entrada (y su certificado en terraform/certs/<nombre>.crt).
   EOT
   type = map(object({
     description = string
     labels      = optional(map(string), {})
   }))
   default = {
-    "poc-canary" = {
+    "canary-release-demo" = {
       description = "Demo canary release con decK (repo kong-canary-release-demo)"
-      labels      = { poc = "canary" }
+      labels      = { demo = "canary" }
     }
   }
 }

@@ -1,18 +1,18 @@
 # kong-konnect-iac
 
-Infraestructura como código de la **plataforma Kong Konnect** (org *Assist Consultores*, región `us`) para las PoCs de Kong. Aquí viven los recursos de plataforma; la configuración de cada gateway vive en el repo de su PoC.
+Infraestructura como código de la **plataforma Kong Konnect** (org *Assist Consultores*, región `us`) para las demos de Kong. Aquí viven los recursos de plataforma; la configuración de cada gateway vive en el repo de su demo.
 
 | Capa | Qué es | Dónde |
 |---|---|---|
 | 1. Plataforma Konnect | Control planes híbridos, certificados de data plane | **Este repo** (Terraform, provider `kong/konnect`) |
-| 2. Runtime del data plane | El contenedor de Kong que procesa el tráfico | Repo de la PoC (`docker-compose.yml`) |
-| 3. Configuración del gateway | Services, Routes, Upstreams, Targets, plugins | Repo de la PoC (decK + GitHub Actions) |
+| 2. Runtime del data plane | El contenedor de Kong que procesa el tráfico | Repo de la demo (`docker-compose.yml`) |
+| 3. Configuración del gateway | Services, Routes, Upstreams, Targets, plugins | Repo de la demo (decK + GitHub Actions) |
 
-PoCs gestionadas hoy:
+Demos gestionadas hoy:
 
-| Control plane | Repo de la PoC |
+| Control plane | Repo de la demo |
 |---|---|
-| `poc-canary` | [kong-canary-release-demo](https://github.com/AZapata27/kong-canary-release-demo) |
+| `canary-release-demo` | [kong-canary-release-demo](https://github.com/AZapata27/kong-canary-release-demo) |
 
 ## Conceptos
 
@@ -39,17 +39,17 @@ PoCs gestionadas hoy:
    - Secret `TF_API_TOKEN`: el token de HCP Terraform.
    - Variable `TF_CLOUD_ORGANIZATION`: el nombre de la organización de HCP Terraform.
 3. Opcional: Settings > Environments > `konnect-assist` > **Required reviewers** para aprobar cada apply.
-4. Actions > terraform-konnect > **Run workflow**. Crea el control plane `poc-canary`.
+4. Actions > terraform-konnect > **Run workflow**. Crea el control plane `canary-release-demo`.
 
-## Conectar el data plane de una PoC
+## Conectar el data plane de una demo
 
-1. En el repo de la PoC genera la llave y el certificado (la llave no sale de tu equipo): `.\scripts\new-dp-cert.ps1`.
-2. Copia **solo** `certs\tls.crt` a `terraform/certs/<control-plane>.crt` de este repo (por ejemplo `poc-canary.crt`) y ábrelo en un PR. El plan muestra el certificado que se va a pinear; el merge lo aplica.
-3. Copia al `.env` de la PoC los valores que publica el job de apply y levanta el data plane con `docker compose up -d`.
+1. En el repo de la demo genera la llave y el certificado (la llave no sale de tu equipo): `.\scripts\new-dp-cert.ps1`.
+2. Copia **solo** `certs\tls.crt` a `terraform/certs/<control-plane>.crt` de este repo (por ejemplo `canary-release-demo.crt`) y ábrelo en un PR. El plan muestra el certificado que se va a pinear; el merge lo aplica.
+3. Copia al `.env` de la demo los valores que publica el job de apply y levanta el data plane con `docker compose up -d`.
 
-## Agregar otra PoC
+## Agregar otra demo
 
-Añade una entrada a `control_planes` en `terraform/variables.tf` (por ejemplo `poc-ai-gateway`) y, cuando tengas su data plane, su certificado en `terraform/certs/`.
+Añade una entrada a `control_planes` en `terraform/variables.tf` (por ejemplo `ai-gateway-demo`) y, cuando tengas su data plane, su certificado en `terraform/certs/`.
 
 ## Correrlo desde tu equipo (opcional)
 
@@ -61,7 +61,7 @@ terraform login        # una vez: guarda el token de HCP Terraform
 cd terraform; terraform init; terraform plan
 ```
 
-Si un control plane ya existe en Konnect (creado a mano o con un script), impórtalo antes del apply: `terraform import 'konnect_gateway_control_plane.this["poc-canary"]' <id>`.
+Si un control plane ya existe en Konnect (creado a mano o con un script), impórtalo antes del apply: `terraform import 'konnect_gateway_control_plane.this["canary-release-demo"]' <id>`.
 
 ## Cambiar la versión del provider
 
