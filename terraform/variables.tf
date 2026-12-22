@@ -15,7 +15,7 @@ variable "control_planes" {
   }))
   default = {
     "poc-canary" = {
-      description = "PoC canary release con decK (repo kong-poc-canary-konnect)"
+      description = "Demo canary release con decK (repo kong-canary-release-demo)"
       labels      = { poc = "canary" }
     }
   }

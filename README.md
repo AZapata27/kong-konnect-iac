@@ -1,4 +1,4 @@
-# konnect-iac-poc
+# kong-konnect-iac
 
 Infraestructura como código de la **plataforma Kong Konnect** (org *Assist Consultores*, región `us`) para las PoCs de Kong. Aquí viven los recursos de plataforma; la configuración de cada gateway vive en el repo de su PoC.
 
@@ -12,7 +12,7 @@ PoCs gestionadas hoy:
 
 | Control plane | Repo de la PoC |
 |---|---|
-| `poc-canary` | [kong-poc-canary-konnect](https://github.com/AZapata27/kong-poc-canary-konnect) |
+| `poc-canary` | [kong-canary-release-demo](https://github.com/AZapata27/kong-canary-release-demo) |
 
 ## Conceptos
 
