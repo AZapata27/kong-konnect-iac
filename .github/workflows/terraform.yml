@@ -44,8 +44,6 @@ jobs:
           terraform_wrapper: false
       - name: Formato
         run: terraform fmt -check -recursive
-      - name: Generar lock (temporal)
-        run: terraform init -backend=false && terraform providers lock -platform=windows_amd64 -platform=linux_amd64 && cat .terraform.lock.hcl
       - name: Init (state en HCP Terraform)
         run: terraform init -lockfile=readonly # usa el provider exacto de .terraform.lock.hcl
       - name: Validate
